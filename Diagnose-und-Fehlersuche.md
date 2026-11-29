@@ -30,6 +30,43 @@ Bei Fragen oder Fehlermeldungen bitte den Bericht mit Mitschnitt anhängen.
 
 Steckt eine Karte (FAT32), schreibt das CYD alle 10 s eine Zeile und alle Ereignisse nach `/logs/log-NNNNN.csv`. Die Dateien lassen sich in der Weboberfläche unter *Log-Dateien* herunterladen. Der Log übersteht Neustarts und ist für Fehler, die nur gelegentlich auftreten, die bessere Quelle.
 
+- **Ein- und ausschalten:** Weboberfläche → *Display und Log* → *Log auf SD-Karte* (ab Werk an). Eine später eingesteckte Karte wird innerhalb von 30 s erkannt, ein Neustart ist nicht nötig.
+- **Dateien:** je höchstens 1 MB, dann beginnt die nächste. Bei jedem Start beginnt ebenfalls eine neue Datei. Sind weniger als 8 MB frei, werden die ältesten gelöscht. Die Karte wird nur alle 10 s beschrieben; was in den letzten Sekunden vor dem Stromziehen geschah, fehlt deshalb.
+- **Format:** Semikolon-getrennt, öffnet sich direkt in Excel oder LibreOffice. Die Uhrzeit kommt per Internet (NTP); bis sie da ist, steht in der Spalte *Zeit* ein „-“ und nur die Laufzeit in Sekunden.
+
+| Spalte | Inhalt |
+| --- | --- |
+| Zeit, Laufzeit_s | Datum und Uhrzeit, Sekunden seit dem Start |
+| Art | `STATUS` (alle 10 s) oder `EREIGNIS` |
+| Modus | Nulleinspeisung, Nur Laden, Aus |
+| Netz_W | Netzmessung, + = Bezug, − = Einspeisung, leer = kein gültiger Wert |
+| Soyo_Soll_W, Soyo_Ist_W | Sollwert an den Soyo, gemessene Einspeisung (nur mit Shelly am Soyo-Abgang) |
+| Huawei_Soll_W, Huawei_DC_W, Huawei_AC_W | Sollwert an den Huawei, Ausgangs- und Eingangsleistung laut CAN |
+| Restbezug_W | eingestellter Restbezug |
+| Text | bei Ereignissen der Text, z. B. „Start v0.3.5-beta – Einschalten“, „Netzmessung fehlt: Shelly antwortet nicht“ |
+
+**Startgrund:** Die erste Zeile jeder Datei nennt, warum das Gerät gestartet ist: *Einschalten* (auch Stromziehen und Flashen per USB), *Reset-Taste*, *Neustart durch Firmware*, *Absturz*, *Unterspannung*, *Watchdog*.
+
+## Gerät hängt (Display reagiert nicht)
+
+Seit 0.3.5 wacht ein **Hänger-Wächter** über die Hauptschleife (Regelung, Display, Weboberfläche). Er läuft auf dem zweiten CPU-Kern. Kommt die Hauptschleife länger als 30 s nicht weiter, startet er das Gerät neu und merkt sich vorher, an welcher Stelle Hauptschleife und SD-Log standen. Nach dem Neustart steht im Log und unter *Ereignisse*:
+
+```
+Hänger-Neustart: Hauptschleife stand über 30 s bei LVGL (Touch, Zeichnen/draw) (nach 5123 s Laufzeit), SD-Task bei wartet/idle seit 2 s
+```
+
+Auch ohne Hänger zeigt der Diagnosebericht in der dritten Zeile, wo beide gerade stehen und wie lange schon.
+
+**Bei einem Hänger:**
+
+1. **Nicht sofort den Strom ziehen.** Erst prüfen, ob die Weboberfläche noch antwortet. Wenn ja, den Diagnosebericht herunterladen.
+2. **Mindestens 1 min warten.** Startet das Gerät von selbst neu, hat der Wächter die Stelle festgehalten. Stromziehen löscht sie.
+3. Danach die neueste Log-Datei und den Bericht an ein Issue hängen.
+
+Startet das Gerät auch nach 1 min nicht neu, hängt etwas, das der Wächter nicht erfasst. Auch das ist ein wichtiger Hinweis; bitte im Issue angeben.
+
+Die Touch-Kalibrierung ist ausgenommen, weil sie beliebig lange auf das Antippen wartet. Eine belegte oder klemmende SD-Karte hält die Regelung nicht mehr auf: Kommt der Log nicht schnell genug an die Karte, verwirft er die Zeile, und im Log steht danach „… Logzeilen verworfen (Karte war belegt)“.
+
 ## Häufige Fehler
 
 | Anzeige | Ursache und Abhilfe |

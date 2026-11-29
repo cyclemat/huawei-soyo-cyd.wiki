@@ -16,7 +16,7 @@ After a restart the device only resumes zero export. "Charge only" is never resu
 | --- | --- |
 | import above the grid target | the Soyo feeds in and regulates to the grid target |
 | import between 0 W and the grid target | nothing. The Huawei does not step in |
-| export into the grid | the Huawei charges and regulates to 0 W |
+| export into the grid | the Huawei charges, see [Huawei start](#huawei-start-and-other-regulators-in-the-house) |
 
 - The **grid target** applies to the Soyo only. The Huawei never creates grid import to reach a positive grid target.
 - **Dead band:** deviations up to 20 W do not trigger a control step.
@@ -32,6 +32,22 @@ Adjustable from **−200 to 200 W**, in the web interface under *Grid meter* or 
 | positive, e.g. 25 W | a small import remains, nothing is exported for sure |
 | 0 W | the target is exactly zero |
 | negative, e.g. −50 W | a small export remains. The Huawei only charges when more than 50 W go into the grid |
+
+## Huawei start and other regulators in the house
+
+Web interface → *Huawei* → *Start in zero export*. Meant for systems where another device also regulates to the grid, e.g. a Victron Multiplus with a setpoint of 0 W.
+
+| Field | default | Effect |
+| --- | --- | --- |
+| Start when export exceeds | 150 W | below that the Huawei stays off |
+| … continuously for | 10 s | the export must stay above the threshold this long without interruption. If it briefly drops below, the time starts over |
+| Leave this much export while charging | 100 W | target of the Huawei while charging: it does not regulate to 0 W but leaves this export |
+
+The other regulator (target 0 W) takes the export that is left, the Huawei backs off and only charges with the rest. So the two do not pull at the same point and do not swing each other up. While the Huawei charges, about as many watts as set go into the grid.
+
+- These values apply to the Huawei only. The Soyo still follows the grid target.
+- All three at 0 = the Huawei starts immediately (from about 20 W export) and regulates to 0 W, as before version 0.3.4.
+- If it still oscillates: raise the time before the start (30–60 s) and lengthen the control interval (2–3 s) so the Huawei is the slower regulator.
 
 ## Control interval
 

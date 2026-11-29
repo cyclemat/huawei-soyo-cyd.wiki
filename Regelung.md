@@ -16,7 +16,7 @@ Nach einem Neustart setzt das Gerät nur die Nulleinspeisung fort. „Nur Laden�
 | --- | --- |
 | Bezug über dem Restbezug | Der Soyo speist ein und regelt auf den Restbezug |
 | Bezug zwischen 0 W und Restbezug | Nichts. Der Huawei greift nicht ein |
-| Einspeisung ins Netz | Der Huawei lädt und regelt auf 0 W |
+| Einspeisung ins Netz | Der Huawei lädt, siehe [Huawei-Start](#huawei-start-und-andere-regler-im-haus) |
 
 - Der **Restbezug** ist das Ziel nur für den Soyo. Der Huawei erzeugt nie Netzbezug, um einen positiven Restbezug zu erreichen.
 - **Totzone:** Abweichungen bis 20 W lösen keinen Regelschritt aus.
@@ -32,6 +32,22 @@ Einstellbar von **−200 bis 200 W**, in der Weboberfläche unter *Netzmessung* 
 | positiv, z. B. 25 W | ein kleiner Bezug bleibt stehen, es wird sicher nichts eingespeist |
 | 0 W | Ziel ist genau null |
 | negativ, z. B. −50 W | es wird leicht eingespeist. Der Huawei lädt erst, wenn mehr als 50 W ins Netz gehen |
+
+## Huawei-Start und andere Regler im Haus
+
+Weboberfläche → *Huawei* → *Start in der Nulleinspeisung*. Gedacht für Anlagen, in denen noch ein anderes Gerät auf das Netz regelt, z. B. ein Victron Multiplus mit Sollwert 0 W.
+
+| Feld | ab Werk | Wirkung |
+| --- | --- | --- |
+| Starten ab Einspeisung über | 150 W | darunter bleibt der Huawei aus |
+| … ununterbrochen für | 10 s | so lange muss die Einspeisung am Stück über der Schwelle liegen. Fällt sie kurz darunter, beginnt die Zeit von vorn |
+| Beim Laden so viel Einspeisung stehen lassen | 100 W | Ziel des Huawei beim Laden: Er regelt nicht auf 0 W, sondern lässt diese Einspeisung übrig |
+
+Der andere Regler (Ziel 0 W) nimmt sich die übrig gelassene Einspeisung, der Huawei weicht zurück und lädt nur mit dem Rest. So ziehen beide nicht am selben Punkt und schaukeln sich nicht gegenseitig auf. Solange der Huawei lädt, gehen etwa so viele Watt ins Netz, wie eingestellt ist.
+
+- Die Werte gelten nur für den Huawei. Der Soyo folgt weiter dem Restbezug.
+- Alle drei auf 0 = der Huawei startet sofort (ab etwa 20 W Einspeisung) und regelt auf 0 W, wie vor Version 0.3.4.
+- Pendelt es trotzdem: Zeit vor dem Start erhöhen (30–60 s) und die Regelzeit verlängern (2–3 s), damit der Huawei der langsamere Regler ist.
 
 ## Regelzeit
 
