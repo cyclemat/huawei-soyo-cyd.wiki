@@ -9,7 +9,7 @@ Firmware für das **ESP32-2432S028R** („Cheap Yellow Display“, 2,8″ Touch)
 
 Alles läuft lokal, ohne Cloud. Home Assistant per MQTT ist optional.
 
-> **Beta.** Stand 0.3.1-beta: CAN, Messwerte und Laden sind an einem R4850G2 geprüft. Soyo-Einspeisung, mehrere Huaweis, Shelly vor dem Huawei, MQTT und Home Assistant sind eingebaut, aber noch nicht an echter Hardware bestätigt. Mit kleiner Leistung beginnen.
+> **Stand 0.3.6:** im Einsatz mit Huawei R4850G2 (CAN, Laden) und SoyoSource (Einspeisung, Nulleinspeisung). Noch wenig erprobt: mehrere Huaweis und die Shellys vor Huawei bzw. Soyo. Bei neuen Anlagen mit kleiner Leistung beginnen.
 
 ## Schnellstart
 

@@ -40,10 +40,10 @@ With a card (FAT32) inserted, the CYD writes one line every 10 s and all events 
 | Type | `STATUS` (every 10 s) or `EVENT` |
 | Mode | zero export, charge only, off |
 | Grid_W | grid reading, + = import, − = export, empty = no valid value |
-| Soyo_set_W, Soyo_actual_W | setpoint sent to the Soyo, measured feed-in (only with a Shelly at the Soyo output) |
+| Soyo_set_W, Soyo_actual_W | setpoint sent to the Soyo, measured feed-in (sum of the Shellys in front of the Soyos, only if configured) |
 | Huawei_set_W, Huawei_DC_W, Huawei_AC_W | setpoint sent to the Huawei, output and input power according to CAN |
 | Target_W | grid target setting |
-| Text | for events the text, e.g. "Start v0.3.5-beta – power on", "No grid reading: Shelly does not respond" |
+| Text | for events the text, e.g. "Start v0.3.6 – power on", "No grid reading: Shelly does not respond" |
 
 **Start reason:** the first line of every file says why the device started: *power on* (also pulling the power and flashing via USB), *reset button*, *restart by firmware*, *crash*, *brownout*, *Watchdog*.
 

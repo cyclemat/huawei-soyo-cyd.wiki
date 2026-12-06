@@ -37,7 +37,7 @@ Die erste Zeile löscht die Einstellungen, die zweite behält sie. Ein Update ü
 | Abschnitt | Einstellungen |
 | --- | --- |
 | **Netzmessung** | Shelly (IP, Kanal) oder MQTT-Abo (Topic, JSONPath, Zeitlimit) · Vorzeichen · Restbezug · Regelzeit |
-| **SoyoSource** | Anzahl, Höchstleistung je Gerät, optional ein Shelly für den Istwert |
+| **SoyoSource** | Anzahl, Höchstleistung je Gerät, optional je Soyo ein Shelly: Modell (Plug / 1PM / PM Mini oder EM / 3EM mit Kanal) und IP-Adresse; die Summe ist der Istwert |
 | **Huawei** | Modell, Anzahl, Ladespannung (45 bis 60 V), Höchststrom · Verhalten ohne CAN-Signal · optional Shelly je Huawei |
 | **MQTT / Home Assistant** | Broker, Zugangsdaten, Topic-Präfix, Discovery |
 | **Zugang** | Passwort des Einrichtungs-WLANs, Sprache |

@@ -41,7 +41,7 @@ If the home Wi-Fi is not reachable at start, the setup Wi-Fi appears again. Whil
 | Section | Settings |
 | --- | --- |
 | **Grid meter** | Shelly (IP, channel) or MQTT topic (topic, JSONPath, timeout) · sign · grid target · control interval |
-| **SoyoSource** | count, max. power per unit, optionally a Shelly for the actual value |
+| **SoyoSource** | count, max. power per unit, optionally one Shelly per Soyo: model (Plug / 1PM / PM Mini or EM / 3EM with channel) and IP address; the sum is the actual value |
 | **Huawei** | model, count, charge voltage (45 to 60 V), max. current · behaviour without CAN signal · optionally a Shelly per Huawei |
 | **MQTT / Home Assistant** | broker, credentials, topic prefix, discovery |
 | **Access** | password of the setup Wi-Fi, language |

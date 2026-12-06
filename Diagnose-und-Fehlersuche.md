@@ -40,10 +40,10 @@ Steckt eine Karte (FAT32), schreibt das CYD alle 10 s eine Zeile und alle Ereign
 | Art | `STATUS` (alle 10 s) oder `EREIGNIS` |
 | Modus | Nulleinspeisung, Nur Laden, Aus |
 | Netz_W | Netzmessung, + = Bezug, − = Einspeisung, leer = kein gültiger Wert |
-| Soyo_Soll_W, Soyo_Ist_W | Sollwert an den Soyo, gemessene Einspeisung (nur mit Shelly am Soyo-Abgang) |
+| Soyo_Soll_W, Soyo_Ist_W | Sollwert an den Soyo, gemessene Einspeisung (Summe der Shellys vor den Soyos, nur wenn eingetragen) |
 | Huawei_Soll_W, Huawei_DC_W, Huawei_AC_W | Sollwert an den Huawei, Ausgangs- und Eingangsleistung laut CAN |
 | Restbezug_W | eingestellter Restbezug |
-| Text | bei Ereignissen der Text, z. B. „Start v0.3.5-beta – Einschalten“, „Netzmessung fehlt: Shelly antwortet nicht“ |
+| Text | bei Ereignissen der Text, z. B. „Start v0.3.6 – Einschalten“, „Netzmessung fehlt: Shelly antwortet nicht“ |
 
 **Startgrund:** Die erste Zeile jeder Datei nennt, warum das Gerät gestartet ist: *Einschalten* (auch Stromziehen und Flashen per USB), *Reset-Taste*, *Neustart durch Firmware*, *Absturz*, *Unterspannung*, *Watchdog*.
 
